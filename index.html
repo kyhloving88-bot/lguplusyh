@@ -32,7 +32,8 @@
                     </div>
                 </div>
                 <div>
-                    <a href="#pricing" class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-700 transition">지금 구매하기</a>
+                    <!-- 클릭 시 채널톡 메신저 열기 -->
+                    <button onclick="ChannelIO('showMessenger')" class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-700 transition cursor-pointer">지금 구매하기</button>
                 </div>
             </div>
         </div>
@@ -264,7 +265,6 @@
             const name = document.getElementById('order-name').value;
             const phone = document.getElementById('order-phone').value;
             
-            // 만약 채널톡이 초기화되어 있다면 상담원에게 알림을 보낼 수도 있습니다.
             if (window.ChannelIO) {
               ChannelIO('updateUser', {
                 "profile": {
@@ -287,11 +287,3 @@
     </script>
 </body>
 </html>
-
-<script>
-  (function(){var w=window;if(w.ChannelIO){return w.console.error("ChannelIO script included twice.");}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;function l(){if(w.ChannelIOInitialized){return;}w.ChannelIOInitialized=true;var s=document.createElement("script");s.type="text/javascript";s.async=true;s.src="https://cdn.channel.io/plugin/ch-plugin-web.js";var x=document.getElementsByTagName("script")[0];if(x.parentNode){x.parentNode.insertBefore(s,x);}}if(document.readyState==="complete"){l();}else{w.addEventListener("DOMContentLoaded",l);w.addEventListener("load",l);}})();
-
-  ChannelIO('boot', {
-    "pluginKey": "ac5767a1-7efd-4820-b700-18d333a74ccf"
-  });
-</script>
